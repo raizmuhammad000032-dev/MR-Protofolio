@@ -1,0 +1,23 @@
+name: Deploy to InfinityFree (via FTP)
+
+on:
+  push:
+    branches:
+      - main  # jab bhi tum main branch pe push karoge, ye deploy karega
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Upload to InfinityFree (FTP)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.0
+        with:
+          server: ftpupload.net
+          username: if0_40250695
+          password: 73BY5HfAC9
+          server-dir: /htdocs/
+          local-dir: ./public/

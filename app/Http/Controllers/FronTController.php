@@ -64,17 +64,17 @@ class FronTController extends Controller
         ];
 
         DB::table('messages')->insert($message);
-        //   $details = [
+          $details = [
 
-        //     'name' => $req->name. '      sent a message',
+            'name' => $req->name. '      sent a message',
 
-        //     'email' => '(from this email:)' . $req->email,
-        //      'subject'=>$req->subject,
+            'email' => '(from this email:)' . $req->email,
+             'subject'=>$req->subject,
 
-        // ];
-        // //  dd($details);
-        // \Mail::to($req->email)->send(new \App\Mail\MyTestMail($details));
-        // dd('inserte');
+        ];
+        //  dd($details);
+        \Mail::to($req->email)->send(new \App\Mail\MyTestMail($details));
+        dd('inserte');
         return back();
     }
 
